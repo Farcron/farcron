@@ -1,0 +1,192 @@
+.farcron-entity {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+/* Static ambient glow */
+
+.entity-aura {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(81, 170, 255, 0.25),
+        rgba(80, 93, 220, 0.12) 48%,
+        transparent 72%
+    );
+
+    filter: blur(35px);
+}
+
+/* Static shadow beneath Farcron */
+
+.entity-shadow {
+    position: absolute;
+    width: 190px;
+    height: 28px;
+    bottom: 29px;
+
+    border-radius: 50%;
+    background: rgba(57, 122, 219, 0.32);
+    filter: blur(23px);
+}
+
+/* Main entity */
+
+.entity-body {
+    position: relative;
+    z-index: 2;
+
+    width: 290px;
+    height: 320px;
+
+    overflow: hidden;
+
+    border-radius: 46% 54% 51% 49% / 43% 45% 55% 57%;
+
+    background:
+        radial-gradient(
+            ellipse at 34% 23%,
+            rgba(211, 250, 255, 0.95) 0%,
+            transparent 19%
+        ),
+        radial-gradient(
+            ellipse at 73% 72%,
+            rgba(115, 88, 230, 0.8),
+            transparent 45%
+        ),
+        radial-gradient(ellipse at 35% 40%, #54b9ed, #244c87 65%, #17254b);
+
+    box-shadow:
+        inset -16px -20px 35px rgba(5, 10, 35, 0.35),
+        inset 12px 12px 28px rgba(207, 246, 255, 0.3),
+        0 0 55px rgba(68, 151, 255, 0.28);
+}
+
+/* Body highlight */
+
+.entity-highlight {
+    position: absolute;
+
+    width: 115px;
+    height: 75px;
+
+    top: 22px;
+    left: 32px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    filter: blur(20px);
+}
+
+/* Facial features */
+
+.entity-face {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+
+    transform: translate(-50%, -50%);
+}
+
+/* Eyes */
+
+.entity-eye {
+    width: 17px;
+    height: 25px;
+
+    border-radius: 50%;
+    background: #dffaff;
+
+    box-shadow:
+        0 0 10px rgba(195, 247, 255, 0.9),
+        0 0 25px rgba(106, 222, 255, 0.8);
+
+    animation: eye-blink 6s infinite;
+}
+
+/* Mouth */
+
+.entity-mouth {
+    position: absolute;
+
+    top: 53px;
+    left: 50%;
+
+    width: 24px;
+    height: 10px;
+
+    transform: translateX(-50%);
+
+    border-bottom: 2px solid rgba(221, 250, 255, 0.9);
+    border-radius: 50%;
+}
+
+/* Listening state */
+
+.farcron-entity--listening .entity-aura {
+    background: radial-gradient(
+        circle,
+        rgba(69, 208, 255, 0.4),
+        rgba(65, 107, 255, 0.15),
+        transparent 72%
+    );
+}
+
+.farcron-entity--listening .entity-eye {
+    transform: scaleY(1.2);
+}
+
+/* Thinking state */
+
+.farcron-entity--thinking .entity-body {
+    box-shadow:
+        inset -16px -20px 35px rgba(5, 10, 35, 0.35),
+        inset 12px 12px 28px rgba(207, 246, 255, 0.3),
+        0 0 65px rgba(126, 104, 255, 0.4);
+}
+
+/* Eye blinking */
+
+@keyframes eye-blink {
+    0%,
+    46%,
+    49%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    47%,
+    48% {
+        transform: scaleY(0.12);
+    }
+}
+
+/* Responsive sizing */
+
+@media (max-width: 600px) {
+    .farcron-entity {
+        transform: scale(0.78);
+        transform-origin: center;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .farcron-entity *,
+    .farcron-entity {
+        animation: none !important;
+    }
+}
